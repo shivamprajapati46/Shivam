@@ -1,0 +1,197 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Neutral Zinc-Obsidian Surfaces */
+  --bg-canvas: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #18181c;
+  --bg-nav: rgba(9, 9, 11, 0.86);
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+
+  /* Text Hierarchy */
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Single Restrained Accent (Warm Amber) */
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #d97706;
+  --accent-ink: #09090b;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --status-open: #34d399;
+  --status-open-bg: rgba(16, 185, 129, 0.12);
+  --status-error: #f87171;
+  --status-error-bg: rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Warm Paper Light Surfaces */
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --bg-nav: rgba(250, 250, 250, 0.88);
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Text Hierarchy */
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  /* Single Restrained Accent */
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(217, 119, 6, 0.1);
+  --status-open: #059669;
+  --status-open-bg: rgba(16, 185, 129, 0.12);
+  --status-error: #dc2626;
+  --status-error-bg: rgba(239, 68, 68, 0.1);
+}
+
+:root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-hero: clamp(1.875rem, 5vw, 3.35rem);
+  --text-h2: clamp(1.375rem, 3vw, 2.125rem);
+  --text-lead: clamp(0.9375rem, 1.4vw, 1.125rem);
+  --text-body: 1rem;
+  --text-badge: 0.8125rem;
+
+  --container-max: 1040px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 76px 24px;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  margin-bottom: 36px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.section-heading {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-container {
+    padding: 48px 18px;
+  }
+  .section-header {
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+  }
+}
